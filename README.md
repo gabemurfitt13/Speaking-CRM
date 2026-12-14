@@ -13,7 +13,7 @@ isolation. The existing legacy contact-detail columns are preserved on read/writ
    The former cloud writer did not confirm saves, and some fields were omitted.
 2. Verify the target is the Speaking CRM Supabase project, confirm the existing
    `progress` schema and owner-based RLS policies, and back up the database.
-3. Apply `db/prepare-record-storage.sql` after that review. It adds a nullable
+3. Apply `supabase/archive/prepare-record-storage.sql` (applied as migration `20260906194847`) after that review. It adds a nullable
    JSONB `record` column without changing existing columns or permissions.
 4. Deploy this branch only after the column is ready. Missing schema or denied
    writes now show a persistent failure message rather than a false success.
@@ -159,7 +159,7 @@ Completing an email activity completes the reminder only; Mail & approvals retai
 all existing exact-copy approvals and server Gmail sending checks. No sending
 settings, credentials, limits, workers, or pending approvals are modified by this UI.
 
-`db/sales-workspace.sql` adds one security-invoker, owner-scoped RPC using existing
+The sales workspace migration (`20261028181213`, later updated by `20261028202937`) adds one security-invoker, owner-scoped RPC using existing
 record.command.sales metadata. Writes lock the latest row, merge only requested
 fields and reject stale sales revisions. Activities import an existing follow-up
 once and synchronize the next unfinished activity with the existing follow-up date.

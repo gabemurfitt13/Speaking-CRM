@@ -2,3 +2,6 @@
 node_modules/
 
 wordpress/clear-crm/private-config.php
+
+# Deployed-only secrets for Supabase functions (never commit)
+supabase/functions/**/private-config.ts
