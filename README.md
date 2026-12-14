@@ -1,5 +1,19 @@
 # Speaking CRM
 
+## How the code is organized (December 2026)
+
+- `index.html` is a small shell that loads everything else in a fixed order.
+- `src/app/*.jsx` is the React app (core, email and Gmail, school records, views, main App).
+  These files are joined in name order into one script. **After editing them, run
+  `npm install` once, then `npm run build`, and commit the updated `js/app.js`.**
+  `npm run check:build` fails if `js/app.js` is out of date.
+- `js/app.js` is generated. It uses the same Babel settings the browser used before, so the
+  app behaves the same but no longer downloads Babel (~3 MB) and compiles on every load.
+- `js/startup.js`, `js/password-reset.js`, `js/school-seed.js` and `data/schools.js` are the
+  former inline scripts and school data. `css/app.css` and `css/login.css` are the former
+  inline styles.
+- Database history: see `supabase/MIGRATIONS.md`.
+
 ## Dependable outreach update (draft)
 
 The nullable JSONB record column was applied to the CLEAR CRM database on

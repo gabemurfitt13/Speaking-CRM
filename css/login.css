@@ -1,0 +1,8 @@
+#login-wrap{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#12432b,#007a3d);z-index:9999;font-family:Arial,sans-serif;}
+#login-box{background:#fff;border-radius:16px;padding:48px 40px;width:340px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,0.2);}
+.login-inp{width:100%;padding:10px 12px;border:1px solid #e5e7eb;border-radius:8px;font-size:14px;margin-bottom:8px;box-sizing:border-box;}
+#login-btn{width:100%;padding:13px;border:none;border-radius:8px;background:var(--accent);color:#fff;font-size:14px;font-weight:600;cursor:pointer;}
+#login-err{margin-top:12px;color:#dc2626;font-size:13px;min-height:18px;}
+#login-msg{margin-top:8px;color:#059669;font-size:13px;min-height:16px;}
+#login-forgot{background:none;border:none;color:var(--accent);font-size:13px;cursor:pointer;margin-top:10px;padding:4px;text-decoration:underline;}
+#reset-pw-box{display:none;}
