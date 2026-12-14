@@ -4,7 +4,7 @@ This function establishes authorization only. It never sends messages, claims ou
 
 ## Deployment
 
-Apply `db/gmail-offline-connection.sql`. Deploy `gmail-oauth` with `verify_jwt = false`: Google callbacks cannot carry a Supabase JWT. All start/status operations explicitly verify the owner via Supabase Auth. The callback validates an expiring, atomic, single-use state and PKCE. Health exposes only configuration booleans.
+Database change: `supabase/migrations/20261015160419_gmail_offline_connection.sql` (already applied). Deploy `gmail-oauth` with `verify_jwt = false`: Google callbacks cannot carry a Supabase JWT. All start/status operations explicitly verify the owner via Supabase Auth. The callback validates an expiring, atomic, single-use state and PKCE. Health exposes only configuration booleans.
 
 Required secrets: `GOOGLE_CLIENT_ID` (the existing Speaking CRM client), `GOOGLE_CLIENT_SECRET`. Supabase supplies its URL, anon key, and service-role key. Register this exact Google redirect:
 

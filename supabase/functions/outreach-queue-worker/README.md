@@ -18,7 +18,7 @@ The server reuses `js/threaded-followups.js` for analysis and MIME. Gmail POST i
 
 Existing confirmed initials retain their deterministic queue header and Gmail's actual RFC ID. Initial and follow-up copies are frozen while claimed. Expired claims become held for reconciliation, never automatically reopened. Preserved notes and approvals are not erased.
 
-Sources: `db/gmail-worker.sql`, `db/gmail-worker-schedule.sql`, `db/gmail-worker-quota-cache.sql`, `db/gmail-threaded-worker.sql`. Tests: `node --test tests/*.test.cjs tests/*.test.mjs`. Transactional DB tests: `tests/gmail-worker-db.sql` and `tests/gmail-followup-worker-db.sql`, both rolled back. Database tests must not send email or commit QA provider IDs.
+Database sources: see `supabase/MIGRATIONS.md` (the `gmail_*` and `*outreach*` changes from October 15–16, 2026 and later).
 
 Deploy preserving repository paths: `supabase/functions/outreach-queue-worker/index.ts`, `worker.mjs`, `followups.mjs`, `supabase/functions/gmail-oauth/handler.mjs`, and `js/threaded-followups.js`. Never deploy only the entrypoint. Verify a dry run and an actual approved send in Gmail and CRM before claiming a deployment works.
 
